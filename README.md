@@ -16,6 +16,7 @@ The server only reads. It can't create checkouts, refund, cancel or invoice.
 - `server/server.py`: the MCP server
 - `server/requirements.txt`: Python packages
 - `server/.env.example`: the settings file to copy
+- `scripts/set-elective-login.ps1`: saves your sign-in into `.env` from the clipboard
 - `CHANGELOG.md`: version history
 
 ## Install (Windows, click by click)
@@ -38,7 +39,11 @@ You need Python 3.11+ and Claude Code.
    python -m venv "$srv\.venv"
    & "$srv\.venv\Scripts\python.exe" -m pip install -r "$srv\requirements.txt"
    ```
-4. **Add your sign-in.** Open `%USERPROFILE%\elective-mcp\.env` in a text editor and fill in the email and password you use at creator.elective.com. The file stays on your computer; only Elective ever receives the password. Don't share or commit it.
+4. **Add your sign-in from the clipboard.** Copy your Elective password (from your password manager, with its copy button). Don't paste it anywhere. Then run, with your own login email:
+   ```powershell
+   & "$env:USERPROFILE\.claude\skills\elective\scripts\set-elective-login.ps1" -Email you@yourcompany.com
+   ```
+   The script reads the password from your clipboard, saves it with your email in `%USERPROFILE%\elective-mcp\.env`, locks the file so only your Windows user can read it, clears the clipboard and never shows the password. If Windows clipboard history (Win+V) is on, delete the password from it there too. Don't share or commit the `.env`.
 5. **Register the server.** Add this to your project's `.mcp.json` (or `%USERPROFILE%\.claude.json` under `mcpServers` for all projects), replacing `YOU` with your Windows user name:
    ```json
    {
@@ -55,7 +60,7 @@ You need Python 3.11+ and Claude Code.
    ```powershell
    claude mcp add -s user elective -- "$srv\.venv\Scripts\python.exe" "$srv\server.py"
    ```
-6. **Restart Claude Code** and ask: "Check the Elective connection." Claude runs `elective_whoami`.
+6. **Quit Claude Code fully, reopen it,** and ask: "Check the Elective connection." Claude runs `elective_whoami`.
 
 macOS and Linux: same steps, using `~/elective-mcp`, `python3 -m venv`, and `.venv/bin/python`.
 

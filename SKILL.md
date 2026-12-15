@@ -1,7 +1,7 @@
 ---
 name: elective
 description: Read an Elective (elective.com, course financing and payment plans) creator account from Claude Code through a local read-only MCP server - orders, financing applications and approvals, payouts (settlements) and which orders each payout covered, payment-plan payments, loans, customers and checkouts. Use whenever the user asks about Elective sales or revenue, financed or "Funding" orders, In-House payment plans, approvals or declines, whether Elective has paid out for an order, the next Elective payout, Elective fees or net amounts, or wants to set up, test or repair the Elective MCP server. Not for creating checkouts, refunds, cancellations or invoices (the server is read-only), and not for Stripe or other processors.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Elective from Claude Code
@@ -36,7 +36,11 @@ Elective (elective.com) finances course and coaching purchases ("Funding": Elect
 
 Follow README.md, which is click by click. In short:
 1. Copy `server/` to its own folder, create a virtual environment and `pip install -r requirements.txt`.
-2. Copy `.env.example` to `.env` and have **the user** fill in `ELECTIVE_EMAIL` and `ELECTIVE_PASSWORD`. Never ask for the password in chat, never read the `.env` back, and never print the token.
+2. **Save the sign-in from the clipboard.** The user copies their Elective password (from their password manager), then runs the save script **themself** (their own PowerShell window, or the play button on a command block you give them), never through you:
+   ```powershell
+   & "<skills folder>\elective\scripts\set-elective-login.ps1" -Email <their login email>
+   ```
+   It reads the password from the clipboard, writes the server's `.env` (keeping `ELECTIVE_PROJECT_ID` and `ELECTIVE_TIMEZONE`), locks the file to their Windows user, clears the clipboard and never prints the password. Never ask for the password in chat, never run the script yourself, never read the `.env` back, and never print the token.
 3. Register the server in `.mcp.json` (stdio, the venv's python and server.py), restart Claude Code, then call `elective_whoami`.
 
 ## Troubleshooting
